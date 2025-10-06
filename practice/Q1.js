@@ -1,0 +1,1 @@
+let fruits= ["apple", "banana", "apple", "orange", "banana", "apple"]

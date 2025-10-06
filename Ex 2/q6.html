@@ -1,0 +1,68 @@
+
+  
+ 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Form</title>
+  <style>
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<h2>Feedback Form</h2>
+<form id="feedbackForm" action="./thankyou.html" onsubmit="return validateForm()">
+  <label>Name:</label><br>
+  <input type="text" id="name"><br>
+  <span id="nameError" class="error"></span><br>
+
+  <label>Email:</label><br>
+  <input type="text" id="email"><br>
+  <span id="emailError" class="error"></span><br>
+
+  <label>Message:</label><br>
+  <textarea id="message"></textarea><br>
+  <span id="messageError" class="error"></span><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+  let isValid = true;
+
+  // Get values
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  // Clear previous errors
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("emailError").innerText = "";
+  document.getElementById("messageError").innerText = "";
+
+  // Name validation
+  if (!/^[A-Za-z\s]+$/.test(name)) {
+    document.getElementById("nameError").innerText = "Name should contain only alphabets";
+    isValid = false;
+  }
+
+  // Email validation
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    document.getElementById("emailError").innerText = "Enter a valid email";
+    isValid = false;
+  }
+
+  // Message validation
+  if (message.length < 20) {
+    document.getElementById("messageError").innerText = "Message should be at least 20 characters";
+    isValid = false;
+  }
+
+  return isValid;
+}
+</script>
+
+</body>
+</html>
